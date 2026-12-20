@@ -1,0 +1,14 @@
+{
+    "configurations": [
+        {
+            "type": "java",
+            "name": "Spring Boot-FarejadorConcursoApplication<com.farejador-farejador-concurso>",
+            "request": "launch",
+            "cwd": "${workspaceFolder}",
+            "mainClass": "com.farejador.farejador_concurso.FarejadorConcursoApplication",
+            "projectName": "com.farejador-farejador-concurso",
+            "args": "",
+            "envFile": "${workspaceFolder}/.env"
+        }
+    ]
+}

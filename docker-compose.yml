@@ -1,0 +1,16 @@
+services:
+  postgres:
+    image: postgres:17
+    container_name: farejador-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: farejador_concursos
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: radar123
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+volumes:
+  postgres_data:
