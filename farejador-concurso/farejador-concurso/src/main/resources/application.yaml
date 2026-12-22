@@ -4,7 +4,7 @@ spring:
     name: farejador-concurso
 
   datasource:
-    url: jdbc:postgresql://localhost:5432/farejador_concursos
+    url: jdbc:postgresql://localhost:5433/farejador_concursos
     username: postgres
     password: farejador123
     driver-class-name: org.postgresql.Driver
