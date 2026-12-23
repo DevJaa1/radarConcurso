@@ -17,9 +17,8 @@ spring:
         format_sql: true
 
 telegram:
-  bot:
-    token: ${TELEGRAM_BOT_TOKEN}
-    chat-id: ${TELEGRAM_CHAT_ID}
+  token: ${TELEGRAM_BOT_TOKEN}
+  chat-id: ${TELEGRAM_CHAT_ID}
 
 server:
   port: ${PORT:8080}
