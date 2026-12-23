@@ -6,9 +6,9 @@ services:
     environment:
       POSTGRES_DB: farejador_concursos
       POSTGRES_USER: postgres
-      POSTGRES_PASSWORD: radar123
+      POSTGRES_PASSWORD: farejador123
     ports:
-      - "5432:5432"
+      - "5433:5432"
     volumes:
       - postgres_data:/var/lib/postgresql/data
 
