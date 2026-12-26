@@ -1,6 +1,6 @@
 # 🔎 Farejador de Concursos (BA)
 
-Bot automatizado em **Java + Spring Boot** desenvolvido para monitorar novos concursos públicos publicados no blog do **Gran Cursos** (com foco no estado da **Bahia**), estruturar as informações principais e enviar notificações diretamente para um canal no **Telegram**.
+Bot automatizado em **Java + Spring Boot** desenvolvido para monitorar novos concursos públicos publicados no blog de **Sites de concursos públicos** (com foco no estado da **Bahia, mas para outros também**), estruturar as informações principais e enviar notificações diretamente para um canal no **Telegram**.
 
 ## 🎯 Motivo do Projeto
 
@@ -48,7 +48,7 @@ O projeto segue uma arquitetura em camadas baseada no ecossistema Spring Boot, s
 ### Fluxo de Execução
 
 1. O agendador (`@Scheduled(fixedRate = 43200000)`) dispara `buscarENotificar()` a cada 12 horas.
-2. O scraper (`PaginaConcurso`) lê a página de concursos da Bahia no Gran Cursos e coleta os posts recentes.
+2. O scraper (`PaginaConcurso`) lê a página de concursos da Bahia (e de outros estados) de concursos e coleta os posts recentes.
 3. Para cada concurso com campo ausente, o bot acessa o link da matéria e extrai os detalhes complementares via Regex.
 4. `salvarSeNovo()` verifica se o `linkConcurso` já existe no Supabase; se for novo, salva com `notificado = false`.
 5. `notificacaoPendente()` busca os registros com `notificado = false`, envia via `TelegramService` e atualiza o status para `true`.
@@ -64,7 +64,7 @@ Vagas: ...
 Salário: R$ ...
 Inscrições até: ...
 Link do Edital:
-https://blog.grancursosonline.com.br/...
+https://blog.sitedoconcurso.com.br/...
 ```
 
 *(Campos ausentes na matéria são exibidos como `Não informado`.)*
