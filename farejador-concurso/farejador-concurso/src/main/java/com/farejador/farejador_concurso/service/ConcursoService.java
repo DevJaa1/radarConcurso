@@ -39,8 +39,7 @@ public class ConcursoService {
         }
     }
 
-    // 60000 (1 min) só para teste; depois volte para 43200000 (12h)
-    @Scheduled(fixedRate = 60000)
+    @Scheduled(fixedRate = 43200000)
     public void buscarENotificar() {
         for (ConcursoScraper scraper : scrapers) {
             try {
