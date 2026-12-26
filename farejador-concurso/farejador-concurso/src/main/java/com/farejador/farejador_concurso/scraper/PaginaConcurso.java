@@ -15,7 +15,7 @@ import org.springframework.stereotype.Component;
 import com.farejador.farejador_concurso.model.Concurso;
 
 @Component
-public class PCIConcursos implements ConcursoScraper {
+public class PaginaConcurso implements ConcursoScraper {
 
     @Override
     public List<Concurso> buscarConcursos() {
