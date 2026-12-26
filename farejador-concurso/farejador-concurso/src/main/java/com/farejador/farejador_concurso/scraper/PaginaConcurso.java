@@ -96,6 +96,7 @@ public class PaginaConcurso implements ConcursoScraper {
 
                 Concurso c = Concurso.builder()
                         .nomeConcurso(titulo)
+                        .orgao(titulo)
                         .bancaOrganizadora(banca)
                         .estado("BA")
                         .vagas(vagas)

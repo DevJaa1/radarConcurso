@@ -29,7 +29,7 @@ public class TelegramService {
             "Banca: %s\n" +
             "Estado: %s\n" +
             "Vagas: %s\n" +
-            "Salário: R$ %s\n" +
+            "Salário: %s\n" +
             "Inscrições até: %s\n" +
             "Link do Edital:\n%s",
             valor(c.getNomeConcurso()),

@@ -25,23 +25,27 @@ public class ConcursoService {
         }
     }
 
-    // Sem @Scheduled aqui para não rodar em paralelo com buscarENotificar()
     public void notificacaoPendente() {
         List<Concurso> pendentes = concursoRepository.findByNotificadoFalse();
+        System.out.println("Pendentes encontrados: " + pendentes.size());
 
-        if(!pendentes.isEmpty()){
+        if (!pendentes.isEmpty()) {
             Concurso c = pendentes.get(0);
+            System.out.println("Enviando: " + c.getNomeConcurso());
             telegramService.enviarNotificacao(c);
             c.setNotificado(true);
             concursoRepository.save(c);
+            System.out.println("Enviado e salvo como notificado!");
         }
     }
-//43200000 tempo de exercicio
-    @Scheduled(fixedRate = 4000)
+
+    // 60000 (1 min) só para teste; depois volte para 43200000 (12h)
+    @Scheduled(fixedRate = 60000)
     public void buscarENotificar() {
         for (ConcursoScraper scraper : scrapers) {
             try {
                 List<Concurso> encontrados = scraper.buscarConcursos();
+                System.out.println("Encontrados no site: " + encontrados.size());
                 for (Concurso c : encontrados) {
                     salvarSeNovo(c);
                 }
