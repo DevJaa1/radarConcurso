@@ -22,7 +22,7 @@ public class PCIConcursos implements ConcursoScraper {
         List<Concurso> lista = new ArrayList<>();
 
         try {
-            Document doc = Jsoup.connect("https://www.pciconcursos.com.br/concursos/nordeste/")
+            Document doc = Jsoup.connect("https://blog.grancursosonline.com.br/concursos/nordeste/bahia/")
                     .userAgent("Mozilla/5.0")
                     .get();
 
