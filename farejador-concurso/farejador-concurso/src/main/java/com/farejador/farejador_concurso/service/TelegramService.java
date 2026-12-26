@@ -26,7 +26,6 @@ public class TelegramService {
         String mensagem = String.format(
             "Novo Concurso Encontrado!\n" +
             "Título: %s\n" +
-            "Órgão: %s\n" +
             "Banca: %s\n" +
             "Estado: %s\n" +
             "Vagas: %s\n" +
@@ -34,7 +33,6 @@ public class TelegramService {
             "Inscrições até: %s\n" +
             "Link do Edital:\n%s",
             valor(c.getNomeConcurso()),
-            valor(c.getOrgao()),
             valor(c.getBancaOrganizadora()),
             valor(c.getEstado()),
             valor(c.getVagas()),

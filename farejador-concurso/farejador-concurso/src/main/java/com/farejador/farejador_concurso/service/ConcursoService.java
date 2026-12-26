@@ -36,8 +36,8 @@ public class ConcursoService {
             concursoRepository.save(c);
         }
     }
-
-    @Scheduled(fixedRate = 43200000)
+//43200000 tempo de exercicio
+    @Scheduled(fixedRate = 4000)
     public void buscarENotificar() {
         for (ConcursoScraper scraper : scrapers) {
             try {
