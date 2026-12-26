@@ -16,7 +16,6 @@ import com.farejador.farejador_concurso.model.Concurso;
 
 @Component
 public class PaginaConcurso implements ConcursoScraper {
-
     @Override
     public List<Concurso> buscarConcursos() {
         List<Concurso> lista = new ArrayList<>();
@@ -24,54 +23,55 @@ public class PaginaConcurso implements ConcursoScraper {
         try {
             Document doc = Jsoup.connect("https://blog.grancursosonline.com.br/concursos/nordeste/bahia/")
                     .userAgent("Mozilla/5.0")
+                    .timeout(15000)
                     .get();
 
-            Elements elementos = doc.select("div.na");
+            Elements elementos = doc.select("div.row.list-post");
 
             for (Element el : elementos) {
-                Element linkEl = el.selectFirst("div.ca a");
-                if (linkEl == null) {
+                Element linkEl = el.selectFirst("h2.heading-4 a");
+                if (linkEl == null)
                     continue;
-                }
 
                 String titulo = linkEl.text().trim();
                 String link = linkEl.attr("abs:href");
 
-                Element estadoEl = el.selectFirst("div.cc");
-                String uf = estadoEl != null ? estadoEl.text().trim() : "";
+                Element resumoEl = el.selectFirst("p.typo-medium a");
+                String resumo = resumoEl != null ? resumoEl.text().trim() : "";
 
-                boolean ehBahia = uf.equalsIgnoreCase("BA")
-                        || link.toLowerCase().contains("-ba-")
-                        || titulo.toUpperCase().endsWith("- BA")
-                        || titulo.toUpperCase().contains(" - BA ");
+                // Valores iniciais baseados no card
+                String vagas = extrairRegex(titulo + " " + resumo, "(\\d+\\s*vagas?)");
+                String salario = extrairRegex(titulo + " " + resumo, "R\\$\\s*([\\d.,]+)");
+                String dataFim = null;
 
-                if (!ehBahia) {
-                    continue;
-                }
+                // Passo 2: entra na matéria para buscar detalhes completos
+                try {
+                    Thread.sleep(1000); // pausa de 1s para evitar bloqueio
+                    Document postDoc = Jsoup.connect(link)
+                            .userAgent("Mozilla/5.0")
+                            .timeout(15000)
+                            .get();
 
-                Element infoEl = el.selectFirst("div.cd");
-                Element dataEl = el.selectFirst("div.ce");
+                    // Pega o texto principal da matéria (sem menu/rodapé)
+                    Element conteudoEl = postDoc.selectFirst("article, div.entry-content, div.post-content");
+                    String textoPost = conteudoEl != null ? conteudoEl.text() : postDoc.body().text();
 
-                String vagas = null;
-                String salario = null;
-
-                if (infoEl != null) {
-                    String infoTexto = infoEl.text().trim();
-
-                    // Extrai só o número de vagas (ex: "4 vagas")
-                    Matcher mVagas = Pattern.compile("(\\d+\\s*vagas?)", Pattern.CASE_INSENSITIVE).matcher(infoTexto);
-                    if (mVagas.find()) {
-                        vagas = mVagas.group(1);
+                    if (vagas == null) {
+                        vagas = extrairRegex(textoPost, "(\\d+\\s*(?:vagas?(?:\\s+imediatas)?|\\+\\s*CR))");
+                    }
+                    if (salario == null) {
+                        salario = extrairRegex(textoPost, "R\\$\\s*([\\d.,]+)");
+                    }
+                    // Tenta achar datas próximas de "inscrições até..." ou "até o dia..."
+                    dataFim = extrairRegex(textoPost,
+                            "(?:inscri[çc][õo]es?[^.]{0,40}?at[ée]\\s*(?:o dia\\s*)?)(\\d{2}/\\d{2}/\\d{4})");
+                    if (dataFim == null) {
+                        dataFim = extrairRegex(textoPost, "(?:at[ée]\\s*(?:o dia\\s*)?)(\\d{2}/\\d{2}/\\d{4})");
                     }
 
-                    // Extrai só o valor do salário (ex: "3.851,00")
-                    Matcher mSalario = Pattern.compile("R\\$\\s*([\\d.,]+)").matcher(infoTexto);
-                    if (mSalario.find()) {
-                        salario = mSalario.group(1);
-                    }
+                } catch (Exception e) {
+                    System.err.println("Não foi possível detalhar o link: " + link + " | " + e.getMessage());
                 }
-
-                String dataFim = dataEl != null ? dataEl.text().trim() : null;
 
                 Concurso c = Concurso.builder()
                         .nomeConcurso(titulo)
@@ -87,9 +87,17 @@ public class PaginaConcurso implements ConcursoScraper {
                 lista.add(c);
             }
         } catch (IOException e) {
-            throw new RuntimeException("ERRO AO ACESSAR O SITE PCI Concursos", e);
+            throw new RuntimeException("ERRO AO ACESSAR O SITE Gran Cursos", e);
         }
 
         return lista;
+    }
+
+    // Método auxiliar para não repetir Pattern/Matcher
+    private String extrairRegex(String texto, String regex) {
+        if (texto == null || texto.isBlank())
+            return null;
+        Matcher m = Pattern.compile(regex, Pattern.CASE_INSENSITIVE).matcher(texto);
+        return m.find() ? m.group(1).trim() : null;
     }
 }

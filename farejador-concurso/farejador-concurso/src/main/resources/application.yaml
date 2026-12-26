@@ -18,7 +18,7 @@ spring:
 
 telegram:
   bot:
-    token: ${TELEGRAM_BOT_TOKEN}
-    chat-id: ${TELEGRAM_CHAT_ID}
+    token: 9177618509:AAFWbctep5MhYKjtHBUrpyUO-kTXzxICJDk
+    chat-id: -1005748405355
 server:
   port: ${PORT:8080}
