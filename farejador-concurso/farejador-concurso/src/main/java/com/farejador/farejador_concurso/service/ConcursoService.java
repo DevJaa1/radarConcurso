@@ -37,7 +37,7 @@ public class ConcursoService {
         }
     }
 
-    @Scheduled(fixedRate = 4000)
+    @Scheduled(fixedRate = 43200000)
     public void buscarENotificar() {
         for (ConcursoScraper scraper : scrapers) {
             try {
